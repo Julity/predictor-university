@@ -132,60 +132,102 @@ st.title("🎓 Прогностическая модель управления 
 
 
 # Данные для ДГТУ и ДонНТУ
+
+# Данные ДГТУ — Донской государственный технический университет
+# Источник: RAEX 2025, фактическое место — 59
+
 DGSU_DATA = {
-    # Академические показатели
-    'egescore_avg': 64.13, 'egescore_min': 45.26, 'egescore_contract': 64.13,
-    'olympiad_winners': 0, 'olympiad_other': 1, 'competition': 3.0,
-    # Целевой прием и магистратура
-    'target_admission_share': 1.44, 'target_contract_in_tech': 1.99,
-    'magistracy_share': 13.32, 'aspirantura_share': 2.65,
-    'external_masters': 19.62, 'external_grad_share': 52.66,
-    'aspirants_per_100_students': 2.65,
-    # Международная деятельность
-    'foreign_students_share': 8.53, 'foreign_non_cis': 6.34, 'foreign_cis': 2.19,
-    'foreign_graduated': 11.19, 'mobility_outbound': 0.21,
-    'foreign_staff_share': 0.11, 'foreign_professors': 4,
-    # Научная деятельность
-    'niokr_total': 636449.5, 'niokr_share_total': 7.53, 'niokr_own_share': 97.25,
-    'niokr_per_npr': 361.38, 'scopus_publications': 0, 'risc_publications': 122.42,
-    'risc_citations': 346.76, 'foreign_niokr_income': 0, 'journals_published': 10,
-    'grants_per_100_npr': 1.53,
-    # Финансовые показатели
-    'foreign_edu_income': 155646.5, 'total_income_per_student': 401.42,
-    'self_income_per_npr': 1195.27, 'self_income_share': 25.56,
-    'ppc_salary_index': 208.17, 'avg_salary_grads': 82740,
-    # Инфраструктура и кадры
-    'npr_with_degree_percent': 65.66, 'npr_per_100_students': 3.81,
-    'young_npr_share': 12.5, 'lib_books_per_student': 70.44,
-    'area_per_student': 8.46, 'pc_per_student': 0.18
+    'egescore_avg': 65.15,
+    'egescore_contract': 58.28,
+    'egescore_min': 48.56,
+    'olympiad_winners': 2,
+    'olympiad_other': 0,
+    'target_admission_share': 1.55,
+    'magistracy_share': 11.66,
+    'aspirantura_share': 13.66,
+    'external_masters': 87.54,
+    'external_grad_share': 87.42,
+    'aspirants_per_100_students': 2.36,
+    'target_contract_in_tech': 1.61,
+    'foreign_students_share': 0,
+    'foreign_non_cis': 5.25,
+    'foreign_cis': 3.98,
+    'foreign_graduated': 10.9,
+    'mobility_outbound': 0.0,
+    'foreign_staff_share': 0.22,
+    'foreign_professors': 4,
+    'niokr_total': 1399773.3,
+    'niokr_share_total': 14.14,
+    'niokr_own_share': 100.0,
+    'niokr_per_npr': 0,
+    'npr_with_degree_percent': 67.22,
+    'npr_per_100_students': 3.53,
+    'ppc_salary_index': 0,
+    'avg_salary_grads': 0,
+    'scopus_publications': 0,
+    'risc_publications': 114.08,
+    'risc_citations': 1006.73,
+    'foreign_niokr_income': 0.0,
+    'foreign_edu_income': 306664.6,
+    'total_income_per_student': 405.19,
+    'self_income_per_npr': 1817.95,
+    'self_income_share': 34.32,
+    'lib_books_per_student': 59.81,
+    'area_per_student': 7.37,
+    'pc_per_student': 0.15,
+    'young_npr_share': 10.98,
+    'journals_published': 13,
+    'grants_per_100_npr': 2.86,
+    'competition': 0
 }
 
+
+# Данные ДонНТУ — Донецкий национальный технический университет
+# Источник: RAEX 2025, фактическое место — 510
+
 DONNTU_DATA = {
-    # Академические показатели
-    'egescore_avg': 79.10, 'egescore_contract': 70.74, 'egescore_min': 69.00,
-    'olympiad_winners': 0, 'olympiad_other': 2, 'competition': 5.0,
-    # Целевой прием и магистратура
-    'target_admission_share': 0.00, 'target_contract_in_tech': 0.00,
-    'magistracy_share': 21.72, 'aspirantura_share': 2.76,
-    'external_masters': 7.35, 'external_grad_share': 91.03,
-    'aspirants_per_100_students': 4.21,
-    # Международная деятельность
-    'foreign_students_share': 0.06, 'foreign_non_cis': 0.00, 'foreign_cis': 0.06,
-    'foreign_graduated': 0.26, 'mobility_outbound': 0.00,
-    'foreign_staff_share': 0.00, 'foreign_professors': 0,
-    # Научная деятельность
-    'niokr_total': 56943.10, 'niokr_share_total': 3.27, 'niokr_own_share': 0.00,
-    'niokr_per_npr': 134.02, 'scopus_publications': 150, 'risc_publications': 25.42,
-    'risc_citations': 890.09, 'foreign_niokr_income': 0.00, 'journals_published': 5,
-    'grants_per_100_npr': 0.00,
-    # Финансовые показатели
-    'foreign_edu_income': 0.00, 'total_income_per_student': 494.30,
-    'self_income_per_npr': 185.09, 'self_income_share': 4.54,
-    'ppc_salary_index': 0.00, 'avg_salary_grads': 75000,
-    # Инфраструктура и кадры
-    'npr_with_degree_percent': 60.54, 'npr_per_100_students': 5.28,
-    'young_npr_share': 6.94, 'lib_books_per_student': 346.45,
-    'area_per_student': 33.71, 'pc_per_student': 0.83
+    'egescore_avg': 100.0,
+    'egescore_contract': 0.0,
+    'egescore_min': 0.0,
+    'olympiad_winners': 0,
+    'olympiad_other': 0,
+    'target_admission_share': 0.77,
+    'magistracy_share': 20.61,
+    'aspirantura_share': 23.75,
+    'external_masters': 100.0,
+    'external_grad_share': 18.25,
+    'aspirants_per_100_students': 4.51,
+    'target_contract_in_tech': 0.16,
+    'foreign_students_share': 0,
+    'foreign_non_cis': 0.0,
+    'foreign_cis': 0.0,
+    'foreign_graduated': 0.12,
+    'mobility_outbound': 0.0,
+    'foreign_staff_share': 0.0,
+    'foreign_professors': 0,
+    'niokr_total': 51658.9,
+    'niokr_share_total': 2.81,
+    'niokr_own_share': 0.0,
+    'niokr_per_npr': 0,
+    'npr_with_degree_percent': 62.27,
+    'npr_per_100_students': 5.46,
+    'ppc_salary_index': 0,
+    'avg_salary_grads': 0,
+    'scopus_publications': 0,
+    'risc_publications': 43.73,
+    'risc_citations': 962.92,
+    'foreign_niokr_income': 0.0,
+    'foreign_edu_income': 0.0,
+    'total_income_per_student': 542.17,
+    'self_income_per_npr': 209.57,
+    'self_income_share': 4.72,
+    'lib_books_per_student': 348.74,
+    'area_per_student': 34.99,
+    'pc_per_student': 0.8,
+    'young_npr_share': 7.58,
+    'journals_published': 5,
+    'grants_per_100_npr': 0.0,
+    'competition': 0
 }
 
 # Инициализация предсказателя
