@@ -6,6 +6,7 @@ import joblib
 import torch
 import torch.nn as nn
 import logging
+import os
 from config import feature_order, feature_weights, realistic_ranges, weak_features
 import streamlit as st
 
@@ -122,25 +123,47 @@ class RAPredictor:
             self.scaler = pickle.load(f)
 
         
-        # Загрузка модели
-        if self.model_type == 'neural_network':
-            nn_model_path = f"{model_path}/nn_model.pth"
-            if not os.path.exists(nn_model_path):
-                logging.warning("Нейросеть не найдена, используем XGBoost")
-                self.model_type = 'xgboost'
-            else:
-                self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-                self.model = SimpleRankPredictor(input_size=len(feature_order))
-                self.model.load_state_dict(torch.load(nn_model_path, map_location=self.device))
-                self.model.to(self.device)
-                self.model.eval()
         
+        # Загрузка информации о моделях
+        model_info_path = os.path.join(model_path, "model_info.pkl")
+
+        if not os.path.exists(model_info_path):
+            raise FileNotFoundError(f"Файл model_info.pkl не найден: {model_info_path}")
+
+        self.model_info = joblib.load(model_info_path)
+
+        # Определение типа модели
+        if model_type == 'best':
+            best_model_type_path = os.path.join(model_path, "best_model_type.pkl")
+
+            if os.path.exists(best_model_type_path):
+                self.model_type = joblib.load(best_model_type_path)
+            else:
+                self.model_type = 'xgboost'
+        else:
+            self.model_type = model_type
+
+        # Загрузка scaler
+        scaler_path = os.path.join(model_path, "scaler.pkl")
+
+        if not os.path.exists(scaler_path):
+            raise FileNotFoundError(f"Scaler не найден: {scaler_path}")
+
+        self.scaler = joblib.load(scaler_path)
+
+        # Проверяем, что scaler действительно загружен
+        if not hasattr(self.scaler, "transform"):
+            raise TypeError("Файл scaler.pkl не содержит корректный scaler")
+
+        # Загрузка XGBoost
         if self.model_type == 'xgboost':
-            xgb_model_path = f"{model_path}/xgb_model.pkl"
+            xgb_model_path = os.path.join(model_path, "xgb_model.pkl")
+
             if not os.path.exists(xgb_model_path):
-                raise FileNotFoundError("XGBoost модель не найдена")
-            with open(xgb_model_path, 'rb') as f:
-                self.model = pickle.load(f)
+                raise FileNotFoundError(f"XGBoost модель не найдена: {xgb_model_path}")
+
+            self.model = joblib.load(xgb_model_path)
+
         
         self.feature_order = self.model_info['feature_order']
         current_features = feature_order
