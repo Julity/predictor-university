@@ -107,11 +107,12 @@ class RAPredictor:
         
         # Определение типа модели для использования
         if model_type == 'best':
-            best_model_type_path = f"{model_path}/best_model_type.pkl"
+            best_model_type_path = os.path.join(model_path, "best_model_type.pkl")
+
             if os.path.exists(best_model_type_path):
-                self.model_type = pickle.load(best_model_type_path)
+                self.model_type = joblib.load(best_model_type_path)
             else:
-                self.model_type = 'xgboost'  # По умолчанию
+                self.model_type = 'xgboost'
         else:
             self.model_type = model_type
         
@@ -119,8 +120,7 @@ class RAPredictor:
         scaler_path = f"{model_path}/scaler.pkl"
         if not os.path.exists(scaler_path):
             raise FileNotFoundError("Scaler не найден")
-        with open(scaler_path, 'rb') as f:
-            self.scaler = pickle.load(f)
+        self.model = joblib.load(xgb_model_path)
 
         
         
