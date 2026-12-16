@@ -34,7 +34,7 @@ except ImportError:
 # ---------------------------------------------------------
 
 DGSU_BASE_RANK = 58.0
-DONNTU_BASE_RANK = 250.0
+DONNTU_BASE_RANK = 273.0
 
 # Эталонные показатели ДГТУ.
 # Используются, если main.py не передал baseline.
