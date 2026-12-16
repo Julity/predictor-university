@@ -300,7 +300,9 @@ if 'form_key' not in st.session_state:
 col1, col2 = st.columns(2)
 with col1:
     if st.button("🏛️ Заполнить данные ДГТУ", type="primary", use_container_width=True, key="btn_dgsu"):
-        st.session_state.csv_data = DGSU_DATA
+        st.session_state.csv_data = DGSU_DATA.copy()
+        st.session_state.university_base_data = DGSU_DATA.copy()
+        st.session_state.university_profile = "dgsu"
         st.session_state.use_csv = True
         st.session_state._force_dgsu = True
         st.session_state.university_loaded = "ДГТУ"
@@ -309,7 +311,9 @@ with col1:
 
 with col2:
     if st.button("🎓 Заполнить данные ДонНТУ", type="secondary", use_container_width=True, key="btn_donntu"):
-        st.session_state.csv_data = DONNTU_DATA
+        st.session_state.csv_data = DONNTU_DATA.copy()
+        st.session_state.university_base_data = DONNTU_DATA.copy()
+        st.session_state.university_profile = "donntu"
         st.session_state.use_csv = True
         st.session_state.university_loaded = "ДонНТУ"
         
@@ -645,7 +649,11 @@ if submitted and predictor is not None:
     
     with st.spinner("Вычисляем рейтинг..."):
         try:
-            rank = predictor.predict_rank(user_df)
+            rank = predictor.predict_rank(
+                user_df,
+                baseline=st.session_state.get("university_base_data"),
+                profile=st.session_state.get("university_profile")
+            )
             st.session_state["current_rank"] = rank
             st.success(f"🏆 Прогнозируемое место: **{rank:.1f}**")
         except Exception as e:
