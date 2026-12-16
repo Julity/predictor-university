@@ -168,7 +168,7 @@ class RAPredictor:
                 improvements[feat] = 1.0 if current_val > 0 else 0.0
         
         # Базовый ранг ДГТУ
-        base_rank = 69.0
+        base_rank = 59.0
         
         # Корректируем ранг на основе улучшений
         rank_improvement = 0
