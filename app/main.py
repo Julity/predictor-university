@@ -3,13 +3,21 @@
 import sys
 import os
 
+import numpy as np
+import pandas as pd
+import streamlit as st
+import sklearn
+import scipy
+import joblib
+import pickle
+import logging
 # ============================================
 # 0. ПАТЧ NUMPY._core САМЫМ ПЕРВЫМ ДЕЛОМ!
 # ============================================
 print("=== ПАТЧ NUMPY._core ===")
 
 # Создаем заглушку ДО импорта numpy
-class NumpyCoreStub:
+class NhumpyCoreStub:
     """Заглушка для numpy._core"""
     def __init__(self):
         self.multiarray = self
@@ -32,12 +40,11 @@ class NumpyCoreStub:
         return NumpyCoreStub()
 
 # Создаем полную структуру numpy._core
-stub = NumpyCoreStub()
-sys.modules['numpy._core'] = stub
-sys.modules['numpy._core.multiarray'] = stub
-sys.modules['numpy._core.umath'] = stub
-sys.modules['numpy._core._dtype_ctypes'] = stub
-sys.modules['numpy._core._dtype'] = stub
+#stub = NumpyCoreStub()
+#sys.modules['numpy._core'] = stub
+#sys.modules['numpy._core.multiarray'] = stub
+#sys.modules['numpy._core.umath'] = stub
+##sys.modules['numpy._core._dtype'] = stub
 
 print("✅ Патч numpy._core применен (полная структура)")
 
